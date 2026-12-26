@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAMEORIA — Find Your Identity</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #0b0b0d;
+    --panel: #141417;
+    --border: #29292e;
+    --text: #f4f1ed;
+    --muted: #929096;
+    --accent: #c5f36b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+nav {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-tag {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px 45px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 7vw, 76px);
+    letter-spacing: -4px;
+    line-height: 1.08;
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    color: var(--muted);
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+.container {
+    width: min(780px, 90%);
+    margin: auto;
+}
+
+.generator {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 16px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #d9d7d3;
+    margin-bottom: 12px;
+}
+
+input, select {
+    width: 100%;
+    background: #0c0c0e;
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 23px;
+    font-family: inherit;
+}
+
+input:focus, select:focus {
+    border-color: var(--accent);
+}
+
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 17px;
+    background: var(--accent);
+    color: #10120b;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.generate-btn:hover {
+    background: #d7ff85;
+    transform: translateY(-2px);
+}
+
+.results {
+    padding: 55px 0 80px;
+    display: none;
+}
+
+.result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.result-heading h2 {
+    font-family: 'Space Grotesk';
+    font-size: 24px;
+}
+
+.count {
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.result-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 17px;
+    transition: 0.2s;
+}
+
+.result-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.username {
+    font-size: 14px;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.copy-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 11px;
+    border-radius: 6px;
+    font-size: 11px;
+    margin-left: 10px;
+}
+
+.copy-btn:hover {
+    background: var(--accent);
+    color: #111;
+    border-color: var(--accent);
+}
+
+.more-btn {
+    display: block;
+    margin: 25px auto;
+    padding: 13px 25px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+}
+
+.more-btn:hover {
+    background: var(--accent);
+    color: black;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 8%;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    nav { padding: 0 5%; }
+    .nav-tag { font-size: 9px; }
+    .hero { padding-top: 65px; }
+    h1 { letter-spacing: -2px; }
+    .generator { padding: 20px; }
+    .options { grid-template-columns: 1fr; gap: 0; }
+    .result-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">NAME<span>ORIA.</span></div>
+    <div class="nav-tag">YOUR NAME. YOUR IDENTITY.</div>
+</nav>
+
+<section class="hero">
+    <div class="eyebrow">THE ART OF NAMING</div>
+    <h1>Names that make<br><span>you different.</span></h1>
+    <p>Find a username that feels like you. Unique, creative and memorable.</p>
+</section>
+
+<main class="container">
+
+<section class="generator">
+
+    <label for="userName">01 — ENTER YOUR NAME OR A WORD</label>
+    <input type="text" id="userName"
+    placeholder="e.g. Ashraful, Shadow, Moon...">
+
+    <div class="options">
+
+        <div>
+            <label for="platform">02 — CHOOSE YOUR PLATFORM</label>
+            <select id="platform">
+                <option value="general">General</option>
+                <option value="instagram">Instagram</option>
+                <option value="gaming">Gaming</option>
+                <option value="youtube">YouTube</option>
+                <option value="discord">Discord</option>
+                <option value="professional">Professional</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="style">03 — CHOOSE YOUR STYLE</label>
+            <select id="style">
+                <option value="all">Surprise Me</option>
+                <option value="aesthetic">Aesthetic</option>
+                <option value="minimal">Minimal</option>
+                <option value="dark">Dark</option>
+                <option value="professional">Professional</option>
+                <option value="funny">Funny</option>
+                <option value="unique">Unique</option>
+            </select>
+        </div>
+
+    </div>
+
+    <button class="generate-btn" onclick="generateNames()">
+        GENERATE MY NAMES ↗
+    </button>
+
+</section>
+
+<section class="results" id="results">
+
+    <div class="result-heading">
+        <h2>Your new identity.</h2>
+        <span class="count" id="count">30 SUGGESTIONS</span>
+    </div>
+
+    <div class="result-grid" id="resultGrid"></div>
+
+    <button class="more-btn" onclick="generateNames()">
+        ↻ Generate more
+    </button>
+
+</section>
+
+</main>
+
+<footer>
+    <div>© 2026 NAMEORIA. All rights reserved.</div>
+    <div>Find your identity.</div>
+</footer>
+
+<script>
+
+const words = {
+    aesthetic: ["vibes","diary","bloom","cloud","dream","aura","echo","muse"],
+    minimal: ["x","hq","io","one","era","core","zen","lab"],
+    dark: ["shadow","void","ghost","noir","phantom","venom","raven","night"],
+    professional: ["official","studio","creates","works","design","digital","hq","media"],
+    funny: ["oops","lol","notreal","whois","banana","potato","chaos","maybe"],
+    unique: ["nova","zenith","orbit","pixel","solace","nebula","onyx","drift"]
+};
+
+const gamingWords = [
+    "slayer","reaper","legend","hunter","phantom",
+    "sniper","blaze","vortex","rider","clutch"
+];
+
+const instagramWords = [
+    "by","its","the","real","hey","just","daily","here"
+];
+
+const generalWords = [
+    "world","zone","verse","space","central",
+    "universe","club","wave","vision","archive"
+];
+
+function clean(value) {
+    return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function generateNames() {
+
+    const raw = document.getElementById("userName").value.trim();
+
+    if (!raw) {
+        alert("Please enter your name or a word first.");
+        return;
+    }
+
+    const name = clean(raw);
+
+    if (!name) {
+        alert("Please enter a valid name or word.");
+        return;
+    }
+
+    const platform = document.getElementById("platform").value;
+    const style = document.getElementById("style").value;
+
+    let selectedWords = style === "all"
+        ? Object.values(words).flat()
+        : words[style];
+
+    if (platform === "gaming") {
+        selectedWords = [...selectedWords, ...gamingWords];
+    }
+
+    if (platform === "instagram") {
+        selectedWords = [...selectedWords, ...instagramWords];
+    }
+
+    if (platform === "youtube") {
+        selectedWords = [...selectedWords, "tv", "plays", "channel", "show"];
+    }
+
+    if (platform === "discord") {
+        selectedWords = [...selectedWords, "online", "exe", "pixel", "bot"];
+    }
+
+    if (platform === "professional") {
+        selectedWords = [...selectedWords, "official", "studio", "works"];
+    }
+
+    if (platform === "general") {
+        selectedWords = [...selectedWords, ...generalWords];
+    }
+
+    const results = new Set();
+
+    // Name combinations
+    selectedWords.forEach(word => {
+        results.add(name + word);
+        results.add(word + name);
+        results.add(name + "_" + word);
+    });
+
+    // Extra creative formats
+    results.add("its" + name);
+    results.add("hey" + name);
+    results.add("the" + name);
+    results.add(name + "x");
+    results.add(name + "._");
+    results.add("not" + name);
+    results.add(name + "verse");
+    results.add(name + "ify");
+    results.add("real" + name);
+    results.add(name + "hq");
+
+    // Random number variations
+    for (let i = 0; i < 15; i++) {
+        results.add(name + Math.floor(10 + Math.random() * 990));
+    }
+
+    const finalResults = [...results]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 30);
+
+    document.getElementById("results").style.display = "block";
+
+    document.getElementById("count").textContent =
+        finalResults.length + " SUGGESTIONS";
+
+    const grid = document.getElementById("resultGrid");
+
+    grid.innerHTML = "";
+
+    finalResults.forEach(username => {
+
+        const card = document.createElement("div");
+        card.className = "result-card";
+
+        const text = document.createElement("span");
+        text.className = "username";
+        text.textContent = username;
+
+        const button = document.createElement("button");
+        button.className = "copy-btn";
+        button.textContent = "COPY";
+
+        button.onclick = async () => {
+            try {
+                await navigator.clipboard.writeText(username);
+                button.textContent = "COPIED ✓";
+            } catch (error) {
+                button.textContent = "COPY FAILED";
+            }
+        };
+
+        card.appendChild(text);
+        card.appendChild(button);
+        grid.appendChild(card);
+
+    });
+
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+document.getElementById("userName").addEventListener("keydown", e => {
+    if (e.key === "Enter") generateNames();
+});
+
+</script>
+
+</body>
+</html>
